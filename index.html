@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>С Днём Рождения!</title>
+
+<style>
+body{
+margin:0;
+font-family:'Segoe UI',Tahoma,sans-serif;
+color:#333;
+text-align:center;
+background: linear-gradient(-45deg,#ff9a9e,#fad0c4,#fbc2eb,#a18cd1);
+background-size:400% 400%;
+animation:gradientMove 12s ease infinite;
+overflow-x:hidden;
+opacity:0;
+animation:pageFade 2s ease forwards, gradientMove 12s ease infinite;
+}
+
+@keyframes pageFade{
+from{opacity:0}
+to{opacity:1}
+}
+
+@keyframes gradientMove{
+0%{background-position:0% 50%}
+50%{background-position:100% 50%}
+100%{background-position:0% 50%}
+}
+
+.container{
+max-width:1000px;
+margin:auto;
+padding:40px 20px;
+}
+
+h1{
+font-size:3em;
+color:white;
+animation:floatTitle 3s ease-in-out infinite;
+}
+
+@keyframes floatTitle{
+0%{transform:translateY(0)}
+50%{transform:translateY(-10px)}
+100%{transform:translateY(0)}
+}
+
+.card{
+background:white;
+padding:35px;
+border-radius:20px;
+box-shadow:0 15px 35px rgba(0,0,0,0.2);
+margin-top:30px;
+animation:fadeIn 1.5s ease;
+}
+
+@keyframes fadeIn{
+from{opacity:0;transform:translateY(20px)}
+to{opacity:1;transform:translateY(0)}
+}
+
+button{
+padding:15px 25px;
+margin:12px;
+border:none;
+border-radius:30px;
+font-size:16px;
+cursor:pointer;
+transition:0.3s;
+}
+
+.btn1{background:#ff6b81;color:white;}
+.btn2{background:#6c5ce7;color:white;}
+
+button:hover{
+transform:scale(1.1);
+box-shadow:0 8px 18px rgba(0,0,0,0.25);
+}
+
+.hidden{
+display:none;
+margin-top:20px;
+font-size:18px;
+animation:fadeIn 1s ease;
+}
+
+footer{
+margin-top:40px;
+color:white;
+font-size:15px;
+}
+
+.gallery{
+margin-top:40px;
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+gap:15px;
+}
+
+.gallery img{
+width:100%;
+border-radius:15px;
+box-shadow:0 10px 20px rgba(0,0,0,0.2);
+transition:0.4s;
+}
+
+.gallery img:hover{
+transform:scale(1.05);
+}
+
+.heart{
+position:fixed;
+font-size:20px;
+animation:rise 4s linear forwards;
+}
+
+@keyframes rise{
+0%{transform:translateY(0);opacity:1}
+100%{transform:translateY(-800px);opacity:0}
+}
+
+</style>
+</head>
+<body onclick="startMusic()">
+
+<audio id="music" loop>
+<source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<div class="container">
+<h1>С Днём Рождения, Мама! 🎉</h1>
+
+<div class="card">
+<p>
+Дорогая мама! 💐<br><br>
+Поздравляю тебя с днём рождения! Спасибо тебе за заботу, поддержку и бесконечную любовь.
+Ты самый добрый, красивый и удивительный человек, которого я знаю.
+
+<br><br>
+Говорят, что возраст — это просто цифра…
+Но в твоём случае она явно ведёт себя очень скромно,
+потому что ты выглядишь намного моложе! 😄
+
+<br><br>
+Ты самая красивая, самая стильная и самая лучшая мама.
+Спасибо тебе за всё. Я тебя очень люблю!
+</p>
+
+<button class="btn1" onclick="showLove()">Нажми для сюрприза ❤️</button>
+<button class="btn2" onclick="showCompliment()">Ещё один комплимент ✨</button>
+
+<div id="love" class="hidden">
+Мама, ты мой герой и мой самый близкий человек. Спасибо за всё, что ты делаешь для меня каждый день. 💖
+</div>
+
+<div id="compliment" class="hidden">
+Факт дня: у моей мамы самая красивая улыбка и самое доброе сердце. ✨
+</div>
+</div>
+
+<div class="card">
+<h2>Наши фотографии 📸</h2>
+<p>Лучшие моменты вместе:</p>
+
+<div class="gallery">
+<img src="photo1.jpg">
+<img src="photo2.jpg">
+<img src="photo3.jpg">
+<img src="photo4.jpg">
+</div>
+
+</div>
+
+<footer>
+С любовью от сына Артёма ❤️
+</footer>
+
+</div>
+
+<script>
+
+function startMusic(){
+let music=document.getElementById('music');
+music.play();
+}
+
+function showLove(){
+document.getElementById('love').style.display='block';
+createHearts();
+}
+
+function showCompliment(){
+document.getElementById('compliment').style.display='block';
+createHearts();
+}
+
+function createHearts(){
+for(let i=0;i<12;i++){
+let heart=document.createElement('div');
+heart.className='heart';
+heart.innerHTML='❤️';
+heart.style.left=Math.random()*100+'vw';
+heart.style.bottom='0';
+heart.style.fontSize=(20+Math.random()*20)+'px';
+
+document.body.appendChild(heart);
+
+setTimeout(()=>{
+heart.remove();
+},4000);
+}
+}
+
+</script>
+
+</body>
+</html>
